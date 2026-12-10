@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — ASCII Roguelike</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0a0f18; color: #dce9fa; overflow: hidden;
+    font-family: ui-monospace, Menlo, Consolas, monospace; }
+  #stage { width: 1280px; height: 720px; margin: 0 auto; position: relative;
+    display: flex; flex-direction: column; background: #0d1522; }
+  #head { height: 46px; display: flex; gap: 22px; align-items: center;
+    padding: 0 16px; background: #16233a; border-bottom: 2px solid #f5c542;
+    font-size: 16px; white-space: nowrap; }
+  #head .title { font-size: 20px; font-weight: bold; color: #ffd479;
+    letter-spacing: 1px; }
+  #head .phase { color: #8dffb0; font-weight: bold; }
+  #main { display: flex; flex: 1; min-height: 0; }
+  #left { width: 748px; display: flex; flex-direction: column; }
+  #map { width: 748px; height: 476px; display: block; }
+  #banner { position: absolute; bottom: 206px; left: 12px; max-width: 724px;
+    background: rgba(90, 20, 20, 0.94); color: #ffe1e1; font-weight: bold;
+    font-size: 17px; padding: 8px 12px; border: 2px solid #ff8fa3;
+    border-radius: 6px; display: none; z-index: 3; }
+  #choices { flex: 1; padding: 4px 10px; background: #111c2e;
+    border-top: 2px solid #43597a; display: grid;
+    grid-template-columns: 1fr 1fr 1fr; gap: 5px; align-content: start; }
+  .choices-head { grid-column: 1 / -1; font-size: 15px; font-weight: bold;
+    color: #ffd479; }
+  .choice { background: #1a2740; border: 1px solid #43597a; border-radius: 6px;
+    padding: 4px 8px; font-size: 12.5px; line-height: 1.28; }
+  .choice b { display: block; font-size: 13.5px; color: #fff; }
+  .choice span { color: #bcd3f2; }
+  #side { flex: 1; padding: 8px 10px; display: flex; flex-direction: column;
+    gap: 7px; overflow: hidden; background: #101a2c; }
+  .box { background: #16233a; border: 1px solid #43597a; border-radius: 6px;
+    padding: 6px 10px; font-size: 14px; line-height: 1.35; }
+  .box h2 { font-size: 15px; color: #ffd479; margin-bottom: 3px;
+    letter-spacing: 0.5px; }
+  .quest p { color: #eaf2ff; }
+  .quest .clue { color: #9fd8ff; font-size: 13px; margin-top: 3px; }
+  .gear.have { color: #8dffb0; }
+  .gear.missing { color: #ffb3b3; }
+  .foe { color: #ffd7de; }
+  .minimap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .mm { background: #0d1522; border: 1px solid #33465f; border-radius: 4px;
+    padding: 4px 6px; font-size: 13px; color: #7e97b8; min-height: 28px; }
+  .mm.seen { color: #bcd3f2; }
+  .mm.here { border-color: #f5c542; color: #fff; background: #2c3d5c; }
+  .log p { color: #bcd3f2; font-size: 13px; }
+  #foot { height: 34px; display: flex; gap: 18px; align-items: center;
+    padding: 0 14px; background: #16233a; border-top: 1px solid #43597a;
+    font-size: 13.5px; white-space: nowrap; overflow: hidden; }
+  #foot b { color: #ffd479; }
+  #overlay { position: absolute; inset: 0; display: none; z-index: 5;
+    align-items: center; justify-content: center;
+    background: rgba(5, 8, 14, 0.78); }
+  .report { background: #16233a; border: 3px solid #f5c542; border-radius: 10px;
+    padding: 28px 40px; max-width: 820px; font-size: 19px; line-height: 1.55; }
+  .report h1 { font-size: 30px; color: #ffd479; margin-bottom: 14px; }
+  .report .again { margin-top: 14px; color: #8dffb0; }
+  .report .credits { margin-top: 10px; font-size: 15px; color: #9fb6d4; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="head"></div>
+  <div id="main">
+    <div id="left">
+      <canvas id="map" width="748" height="476"></canvas>
+      <div id="choices"></div>
+    </div>
+    <div id="side"></div>
+  </div>
+  <div id="foot">
+    <span><b>Arrows/WASD</b> move / strike</span>
+    <span><b>B</b> brace</span><span><b>1/2/3</b> gear actions</span>
+    <span><b>Q</b> potion</span><span><b>E</b> interact</span>
+    <span><b>.</b> wait</span><span><b>M</b> map</span><span><b>R</b> retry</span>
+    <span><b>@</b> you <b>w/a/s/B</b> foes <b>#</b> rock <b>^</b> high+1
+      <b>~</b> ice <b>%</b> ember <b>x</b> cracked</span>
+  </div>
+  <div id="banner"></div>
+  <div id="overlay"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
